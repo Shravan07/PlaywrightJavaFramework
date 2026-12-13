@@ -37,11 +37,11 @@ public class BaseTest {
         playwright = Playwright.create();
 
         if("firefox".equals(browserName)){
-            browser = playwright.firefox().launch(new BrowserType.LaunchOptions().setHeadless(false));
-        } else if ("safar".equals(browserName)) {
+            browser = playwright.firefox().launch(new BrowserType.LaunchOptions().setHeadless(true));
+        } else if ("safari".equals(browserName)) {
             browser = playwright.webkit().launch();
         } else {
-            browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
+            browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(true));
         }
 
         page = browser.newPage();
