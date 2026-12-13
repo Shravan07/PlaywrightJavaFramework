@@ -1,0 +1,45 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="VulnerableLibrariesLocal" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="isIgnoringEnabled" value="true" />
+      <option name="ignoredModules">
+        <list>
+          <option value="Tutorial1" />
+          <option value="Tutorial1" />
+          <option value="All libs from Tutorial1" />
+          <option value="All libs from Tutorial1" />
+          <option value="Tutorial1" />
+        </list>
+      </option>
+      <option name="ignoredPackages">
+        <list>
+          <option value="net.minidev:json-smart:2.6.0" />
+          <option value="org.ow2.asm:asm:9.7.1" />
+          <option value="net.minidev:json-smart:2.6.0" />
+          <option value="org.ow2.asm:asm:9.7.1" />
+          <option value="org.testng:testng:6.14.3" />
+        </list>
+      </option>
+      <option name="ignoredReasons">
+        <list>
+          <option value="Not exploitable" />
+          <option value="Not exploitable" />
+          <option value="Not exploitable" />
+          <option value="Not exploitable" />
+          <option value="Not exploitable" />
+        </list>
+      </option>
+    </inspection_tool>
+    <inspection_tool class="groupsTestNG" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="groups">
+        <value>
+          <list size="2">
+            <item index="0" class="java.lang.String" itemvalue="smoke" />
+            <item index="1" class="java.lang.String" itemvalue="Framework" />
+          </list>
+        </value>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

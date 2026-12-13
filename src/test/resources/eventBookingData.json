@@ -1,0 +1,31 @@
+[
+  {
+    "titlePrefix": "Tech conference",
+    "description": "Tech conference Description",
+    "city": "Singapore",
+    "venue": "Singapore Venue",
+    "dateTime": "2027-06-03T10:20",
+    "price": "500",
+    "totalSeats": "150",
+    "fullName": "Shashi",
+    "email": "test1@email.com",
+    "phone": "1234567890"
+  },
+
+  {
+    "titlePrefix": "Music conference",
+    "description": "Music conference Description",
+    "city": "Singapore",
+    "venue": "Singapore Venue",
+    "dateTime": "2027-09-03T10:20",
+    "price": "1000",
+    "totalSeats": "350",
+    "fullName": "Shashi",
+    "email": "test1@email.com",
+    "phone": "1234567890"
+  }
+
+
+
+
+]

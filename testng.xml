@@ -1,0 +1,21 @@
+<suite name="TestSuite">
+
+    <test name="Regression Tests" thread-count="1">
+    <!-- test name="Regression Tests" parallel="classes" thread-count="1"> -->
+        <classes>
+            <class name="tests.FrameworkBuildDataDrivenTest" />
+            <class name="tutorials.Practice3Test" />
+            <class name="tutorials.Practice2Test" />
+            <!-- <class name="tutorials.Practice1" /> -->
+        </classes>
+    </test>
+
+    <test name="Sanity Tests" thread-count="1">
+    <!-- test name="Sanity Tests" parallel="classes" thread-count="1"> -->
+        <classes>
+            <class name="tests.FrameworkBuildTest" />
+            <class name="tutorials.Practice1" />
+        </classes>
+    </test>
+
+</suite>
