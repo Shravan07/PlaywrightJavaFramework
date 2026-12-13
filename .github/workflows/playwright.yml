@@ -5,25 +5,25 @@ on:
   pull_request:
     branches: [ main, master ]
 
-    workflow_dispatch:
-      inputs:
-        browser:
-          description: 'Browser to run tests on'
-          required: true
-          default: 'chrome'
-          type: choice
-          options:
-            - chrome
-            - firefox
-            - safari
-        envnironment:
-          description: 'Environment to run tests on'
-          required: true
-          default: 'qa'
-          type: choice
-          options:
-            - qa
-            - production
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: 'Browser to run tests on'
+        required: true
+        default: 'chrome'
+        type: choice
+        options:
+          - chrome
+          - firefox
+          - safari
+      environment:
+        description: 'Environment to run tests on'
+        required: true
+        default: 'qa'
+        type: choice
+        options:
+          - qa
+          - prod
 
 jobs:
   test:
@@ -35,8 +35,8 @@ jobs:
           distribution: 'temurin'
           java-version: '25'
       - name: Build & Install
-        run: mvn -B install -D skipTests --no-transfer-progress
+        run: mvn -B install -DskipTests --no-transfer-progress
       - name: Ensure browsers are installed
-        run: mvn exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install --with-deps"
+        run: mvn exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install --with-deps"
       - name: Run tests
-        run: mvn test -PFramework -Dbrowser=${{ github.event.inputs.browser }} -Denv=${{ github.event.inputs.environment }}
+        run: mvn test -PFramework -Dbrowser=${{ github.event_name == 'workflow_dispatch' && inputs.browser || 'chrome' }} -Denv=${{ github.event_name == 'workflow_dispatch' && inputs.environment || 'qa' }}
