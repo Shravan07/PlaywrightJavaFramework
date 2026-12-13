@@ -24,6 +24,15 @@ on:
         options:
           - qa
           - prod
+      testType:
+        description: 'Type of tests to run'
+        required: true
+        default: 'Framework'
+        type: choice
+        options:
+          - smoke
+          - Regression
+          - Framework
 
 jobs:
   test:
@@ -39,4 +48,4 @@ jobs:
       - name: Ensure browsers are installed
         run: mvn exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install --with-deps"
       - name: Run tests
-        run: mvn test -PFramework -Dbrowser=${{ github.event_name == 'workflow_dispatch' && inputs.browser || 'chrome' }} -Denv=${{ github.event_name == 'workflow_dispatch' && inputs.environment || 'qa' }}
+        run: mvn test -P${{ github.event.inputs.testType }} -Dbrowser=${{ github.event.inputs.browser }} -Denv=${{ github.event.inputs.environment}}
